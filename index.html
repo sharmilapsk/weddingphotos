@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            padding:25px;
+        }
+        .outerblock{
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap:20px;
+        }
+        .images{
+            border:black solid 2px;
+            width:250px;
+            height:250px;
+            align-items: center;
+            padding: 5px;
+        }
+        img{
+            width: 245px;
+            height: 245px;
+            
+        }
+        h2{
+            align-items: center;
+            border:black solid 2px;
+            width:90%;
+            height:100px;
+            text-align: center;
+            padding: 25px;
+
+        }
+    </style>
+</head>
+<body>
+    <h1 onclick="">My sister wedding photos</h1>
+    <h2 id="idx"></h2>
+    <script>
+        const marriageimages=["./pic6.jpeg","./pic5.jpeg","./pic1.jpeg","./pic2.jpeg","./pic3.jpeg","./pic4.jpeg"];
+        let div=document.createElement("div")
+        div.setAttribute("class","outerblock")
+        for(let i=0;i<6;i++){
+        let childdiv=document.createElement("div")
+        childdiv.classList.add("images")
+        let image=document.createElement("img")
+        image.src=marriageimages[i];
+        image.alt="img"+i;
+        image.setAttribute("id","idx"+i)
+        image.setAttribute("onclick","fun"+i+"()")
+        childdiv.appendChild(image)
+        div.append(childdiv)
+        }
+        function fun0(){
+            document.getElementById("idx").innerHTML="this is your weeding pic sis,u so much crying in that situation,i know,you leave our family and start ur new journey with allah blessings"
+        }
+        function fun1(){
+            document.getElementById("idx").innerHTML="this is our family pic in your marrige"
+        }
+        function fun2(){
+            document.getElementById("idx").innerHTML="your jodi is very beautiful in your reception"
+        }
+        function fun3(){
+            document.getElementById("idx").innerHTML="ur looking so so pretty and beautiful sis"
+        }
+        function fun4(){
+            document.getElementById("idx").innerHTML="you both are made for each other"
+        }
+        function fun5(){
+            document.getElementById("idx").innerHTML="you and mamu live with full of happiness and love,stay strong and stay with healthy and god bless you maa"
+        }
+        // function fun6(){
+        //     document.getElementById("idx").innerHTML=""
+        // }
+        document.body.append(div)
+        console.log(div)
+    </script>
+</body>
+</html>
